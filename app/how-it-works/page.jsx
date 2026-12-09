@@ -17,18 +17,23 @@ const TRANSLATIONS = {
     steps: [
       { title: "You browse and order", desc: "Visit our website, browse products from Indian markets. Add what you want to your cart and place an order request. No payment needed at this stage." },
       { title: "We confirm within 48 hours", desc: "After receiving your order, we contact you within 48 hours by phone or WhatsApp to confirm the products are available, give you the final price including shipping, and explain how to send payment." },
-      { title: "You send payment", desc: "Once confirmed, you send the payment through one of our accepted methods — Mobile Money, Western Union, MoneyGram, or bank card. We only purchase your items after payment is received." },
+      { title: "You send payment", desc: "Once confirmed, you send the payment through one of our accepted methods: Mobile Money, Western Union, MoneyGram, or bank card. We only purchase your items after payment is received." },
       { title: "We buy and ship to you", desc: "We purchase your items from Indian platforms, pack them carefully, and ship them internationally. You receive a tracking number once dispatched." },
     ],
 
-    section2_title: "Shipping — How We Do It",
-    shipping_standard_title: "Standard Shipping (Group Delivery)",
-    shipping_standard_desc: "To keep costs affordable for everyone, we use a group shipping method. This means we collect orders from multiple customers and ship them together in one package. This significantly reduces the cost per person. Your package travels from India to Africa, then gets sorted and delivered to your address.",
-    shipping_standard_time: "Estimated time: 14 to 21 days from the date we purchase your items. May vary",
-    shipping_express_title: "Express Shipping (DHL / FedEx)",
-    shipping_express_desc: "If you need your items urgently, you can request express shipping through DHL or FedEx. Your package is shipped individually and arrives much faster. However, the cost is significantly higher as you pay the full courier rate alone.",
-    shipping_express_time: "Estimated time: 5 to 10 days",
-    shipping_note: "Express shipping must be requested at checkout. The cost will be communicated to you during order confirmation.",
+    section2_title: "Shipping: How We Do It",
+    shipping_standard_title: "Shipping by Plane",
+    shipping_standard_desc: "Your package flies from India to Africa, then is sorted and delivered to your address. It is a good balance between speed and cost. You pay only for the weight of your own order.",
+    shipping_standard_time: "Estimated time: shown at checkout for your country, counted from the date we purchase your items. It may vary.",
+    shipping_express_title: "Shipping by Private Courier (DHL / FedEx)",
+    shipping_express_desc: "A private courier company such as DHL or FedEx ships your package on its own, which is usually the fastest option. You pay only for the weight of your own order.",
+    shipping_express_time: "Estimated time: shown at checkout for your country, counted from the date we purchase your items. It may vary.",
+    shipping_note: "Choose your shipping method at checkout. Where a price is not shown yet, checkout says \u201cTo be confirmed on WhatsApp\u201d, and we give you the exact price when we confirm your order, before you pay anything.",
+    shipping_cargo_title: "Shipping by Cargo Boat",
+    shipping_cargo_desc: "Your package travels by sea from India to Africa. This takes longer, so it suits items you do not need urgently. Cargo boat prices depend on the size of your package, not its weight, so we confirm the exact price with you on WhatsApp before you pay. Some products have a limit on the quantity that can go by cargo boat. We tell you if your order is affected.",
+    customs_note: "Depending on your country, customs may charge duties or taxes when your package arrives. These are set by the customs office of your country, not by us. We tell you what we know about them when we confirm your order.",
+    ask_title: "Can\u2019t find what you want?",
+    ask_desc: "Looking for a specific product that is not on our site? Tell us what you want. We will look for it, buy it, and ship it to you. Use the Chat button on this page to send us the product name, a link or photo if you have one, and your country. We reply with the price and delivery details for you to approve before anything is bought.",
 
     section3_title: "Delivery Options",
     delivery1_title: "Home Delivery",
@@ -39,7 +44,7 @@ const TRANSLATIONS = {
     section4_title: "Payment Methods",
     payment_note: "All payments are made after we confirm your order. We never ask for payment before confirmation.",
     payment_methods: [
-      { title: "Mobile Money (Niger)", desc: "Wave, MyNita, AmanaTa, Zamani Cash — send to our local agent in Niger who transfers funds to us in India." },
+      { title: "Mobile Money (Niger)", desc: "Wave, MyNita, AmanaTa, Zamani Cash. Send to our local agent in Niger who transfers funds to us in India." },
       { title: "Western Union / MoneyGram", desc: "International transfer directly to our name in India. Details provided after order confirmation." },
       { title: "Bank Card (Visa / Mastercard)", desc: "Transfer to our Visa card in India. A small processing fee may apply." },
     ],
@@ -57,10 +62,10 @@ const TRANSLATIONS = {
 
     section7_title: "Frequently Asked Questions",
     faqs: [
-      { q: "How long does delivery take?", a: "Standard group shipping takes 14 to 21 days but it may vary. Express shipping via DHL takes 5 to 10 days. These are estimates from the date we purchase your items." },
+      { q: "How long does delivery take?", a: "It depends on the shipping method and your country. Each method has its own estimated time, shown at checkout. These are estimates from the date we purchase your items and may vary." },
       { q: "How do I track my order?", a: "Once your package is shipped, go to our Track Order page and enter your order ID or phone number. You will see the real-time status of your delivery." },
       { q: "What if my product is out of stock?", a: "We always confirm availability before asking for payment. If a product is unavailable we will offer alternatives or a full refund." },
-      { q: "Can I order multiple products at once?", a: "Yes. Add as many products as you want to your cart. They will all be grouped and shipped together, saving you on shipping costs." },
+      { q: "Can I order multiple products at once?", a: "Yes. Add as many products as you want to your cart. Plane and courier shipping are calculated from the total weight of your cart, so you only pay for what you order. Some products have a quantity limit by cargo boat, and we tell you if your order is affected." },
       { q: "Is it safe to order?", a: "Yes. We only ask for payment after confirming your order. We have been operating this service connecting Indian markets to African customers." },
       { q: "What countries do you ship to?", a: "We currently ship to Niger, Nigeria, Ghana, Senegal, Mali, Burkina Faso, Ivory Coast and Cameroon. More countries coming soon." },
       { q: "Can I change my delivery address after ordering?", a: "Yes, as long as the order has not been shipped yet. Contact us on WhatsApp as soon as possible with your order ID and new address." },
@@ -82,18 +87,23 @@ const TRANSLATIONS = {
     steps: [
       { title: "Vous parcourez et commandez", desc: "Visitez notre site, parcourez les produits des marchés indiens. Ajoutez ce que vous voulez à votre panier et passez une demande de commande. Aucun paiement requis à ce stade." },
       { title: "Nous confirmons sous 48 heures", desc: "Après réception de votre commande, nous vous contactons sous 48 heures par téléphone ou WhatsApp pour confirmer la disponibilité des produits, vous donner le prix final avec la livraison, et expliquer comment envoyer le paiement." },
-      { title: "Vous envoyez le paiement", desc: "Une fois confirmé, vous envoyez le paiement via l'un de nos modes acceptés — Mobile Money, Western Union, MoneyGram ou carte bancaire. Nous n'achetons vos articles qu'après réception du paiement." },
+      { title: "Vous envoyez le paiement", desc: "Une fois confirmé, vous envoyez le paiement via l'un de nos modes acceptés : Mobile Money, Western Union, MoneyGram ou carte bancaire. Nous n'achetons vos articles qu'après réception du paiement." },
       { title: "Nous achetons et vous livrons", desc: "Nous achetons vos articles sur les plateformes indiennes, les emballons soigneusement et les expédions à l'international. Vous recevez un numéro de suivi une fois expédié." },
     ],
 
-    section2_title: "Livraison — Comment nous procédons",
-    shipping_standard_title: "Livraison Standard (Groupée)",
-    shipping_standard_desc: "Pour maintenir des coûts abordables pour tous, nous utilisons une méthode d'expédition groupée. Cela signifie que nous regroupons les commandes de plusieurs clients et les expédions ensemble dans un seul colis. Cela réduit considérablement le coût par personne. Votre colis voyage de l'Inde vers l'Afrique, puis est trié et livré à votre adresse.",
-    shipping_standard_time: "Délai estimé : 14 à 21 jours à partir de la date d'achat de vos articles. Peut varier",
-    shipping_express_title: "Livraison Express (DHL / FedEx)",
-    shipping_express_desc: "Si vous avez besoin de vos articles rapidement, vous pouvez demander une livraison express via DHL ou FedEx. Votre colis est expédié individuellement et arrive beaucoup plus vite. Cependant, le coût est nettement plus élevé car vous payez le tarif courier complet seul.",
-    shipping_express_time: "Délai estimé : 5 à 10 jours",
-    shipping_note: "La livraison express doit être demandée lors de la commande. Le coût vous sera communiqué lors de la confirmation de commande.",
+    section2_title: "Livraison : Comment nous procédons",
+    shipping_standard_title: "Livraison par avion",
+    shipping_standard_desc: "Votre colis voyage en avion de l\u2019Inde vers l\u2019Afrique, puis est tri\u00e9 et livr\u00e9 \u00e0 votre adresse. C\u2019est un bon \u00e9quilibre entre rapidit\u00e9 et co\u00fbt. Vous payez uniquement le poids de votre propre commande.",
+    shipping_standard_time: "D\u00e9lai estim\u00e9 : affich\u00e9 \u00e0 la page de paiement pour votre pays, \u00e0 partir de la date d\u2019achat de vos articles. Il peut varier.",
+    shipping_express_title: "Livraison par coursier priv\u00e9 (DHL / FedEx)",
+    shipping_express_desc: "Une soci\u00e9t\u00e9 de courrier priv\u00e9 comme DHL ou FedEx exp\u00e9die votre colis seul, ce qui est g\u00e9n\u00e9ralement l\u2019option la plus rapide. Vous payez uniquement le poids de votre propre commande.",
+    shipping_express_time: "D\u00e9lai estim\u00e9 : affich\u00e9 \u00e0 la page de paiement pour votre pays, \u00e0 partir de la date d\u2019achat de vos articles. Il peut varier.",
+    shipping_note: "Choisissez votre mode de livraison \u00e0 la page de paiement. Lorsqu\u2019un prix n\u2019est pas encore affich\u00e9, la page indique \u00ab \u00c0 confirmer sur WhatsApp \u00bb, et nous vous donnons le prix exact lors de la confirmation de votre commande, avant tout paiement.",
+    shipping_cargo_title: "Livraison par bateau cargo",
+    shipping_cargo_desc: "Votre colis voyage par bateau de l\u2019Inde vers l\u2019Afrique. C\u2019est plus long, donc cette option convient aux articles dont vous n\u2019avez pas besoin rapidement. Le prix du bateau cargo d\u00e9pend de la taille de votre colis, et non de son poids ; nous confirmons donc le prix exact avec vous sur WhatsApp avant tout paiement. Certains produits ont une limite de quantit\u00e9 par bateau cargo. Nous vous pr\u00e9venons si votre commande est concern\u00e9e.",
+    customs_note: "Selon votre pays, la douane peut demander des droits ou des taxes \u00e0 l\u2019arriv\u00e9e de votre colis. Ils sont fix\u00e9s par la douane de votre pays, pas par nous. Nous vous indiquons ce que nous savons \u00e0 ce sujet lors de la confirmation de votre commande.",
+    ask_title: "Vous ne trouvez pas ce que vous cherchez ?",
+    ask_desc: "Vous cherchez un produit pr\u00e9cis qui n\u2019est pas sur notre site ? Dites-nous ce que vous voulez. Nous le cherchons, nous l\u2019ach\u00e8tons et nous vous l\u2019exp\u00e9dions. Utilisez le bouton Chatter de cette page pour nous envoyer le nom du produit, un lien ou une photo si vous en avez, et votre pays. Nous vous r\u00e9pondons avec le prix et les d\u00e9tails de livraison, \u00e0 valider avant tout achat.",
 
     section3_title: "Options de Livraison",
     delivery1_title: "Livraison à domicile",
@@ -104,7 +114,7 @@ const TRANSLATIONS = {
     section4_title: "Modes de Paiement",
     payment_note: "Tous les paiements sont effectués après confirmation de votre commande. Nous ne demandons jamais de paiement avant la confirmation.",
     payment_methods: [
-      { title: "Mobile Money (Niger)", desc: "Wave, MyNita, AmanaTa, Zamani Cash — envoyez à notre agent local au Niger qui nous transfère les fonds en Inde." },
+      { title: "Mobile Money (Niger)", desc: "Wave, MyNita, AmanaTa, Zamani Cash. Envoyez à notre agent local au Niger qui nous transfère les fonds en Inde." },
       { title: "Western Union / MoneyGram", desc: "Transfert international directement à notre nom en Inde. Détails fournis après confirmation de commande." },
       { title: "Carte bancaire (Visa / Mastercard)", desc: "Transfert sur notre carte Visa en Inde. Des frais de traitement mineurs peuvent s'appliquer." },
     ],
@@ -122,10 +132,10 @@ const TRANSLATIONS = {
 
     section7_title: "Questions Fréquentes (FAQ)",
     faqs: [
-      { q: "Combien de temps prend la livraison ?", a: "La livraison groupée standard prend 14 à 21 jours. La livraison express via DHL prend 5 à 10 jours. Ce sont des estimations à partir de la date d'achat de vos articles." },
+      { q: "Combien de temps prend la livraison ?", a: "Cela d\u00e9pend du mode de livraison et de votre pays. Chaque mode a son d\u00e9lai estim\u00e9, affich\u00e9 \u00e0 la page de paiement. Ce sont des estimations \u00e0 partir de la date d\u2019achat de vos articles, qui peuvent varier." },
       { q: "Comment suivre ma commande ?", a: "Une fois votre colis expédié, allez sur notre page Suivre ma commande et entrez votre numéro de commande ou votre téléphone. Vous verrez le statut en temps réel." },
       { q: "Et si mon produit est en rupture de stock ?", a: "Nous confirmons toujours la disponibilité avant de demander un paiement. Si un produit est indisponible, nous proposons des alternatives ou un remboursement complet." },
-      { q: "Puis-je commander plusieurs produits à la fois ?", a: "Oui. Ajoutez autant de produits que vous voulez à votre panier. Ils seront tous regroupés et expédiés ensemble, ce qui réduit vos frais de livraison." },
+      { q: "Puis-je commander plusieurs produits à la fois ?", a: "Oui. Ajoutez autant de produits que vous voulez \u00e0 votre panier. La livraison par avion et par coursier est calcul\u00e9e selon le poids total de votre panier, vous ne payez donc que ce que vous commandez. Certains produits ont une limite de quantit\u00e9 par bateau cargo, et nous vous pr\u00e9venons si votre commande est concern\u00e9e." },
       { q: "Est-ce sûr de commander ?", a: "Oui. Nous ne demandons le paiement qu'après avoir confirmé votre commande. Nous ne prenons jamais d'argent avant confirmation." },
       { q: "Dans quels pays livrez-vous ?", a: "Nous livrons actuellement au Niger, Nigeria, Ghana, Sénégal, Mali, Burkina Faso, Côte d'Ivoire et Cameroun. D'autres pays arrivent bientôt." },
       { q: "Puis-je changer mon adresse de livraison après avoir commandé ?", a: "Oui, tant que la commande n'a pas encore été expédiée. Contactez-nous sur WhatsApp dès que possible avec votre numéro de commande et votre nouvelle adresse." },
@@ -185,7 +195,7 @@ export default function HowItWorksPage() {
         {/* SECTION 2 - SHIPPING */}
         <div style={{ marginBottom: "60px" }}>
           <h2 style={{ fontSize: "28px", fontWeight: "800", color: "#111827", marginBottom: "32px" }}>{t.section2_title}</h2>
-          <div className="ab-stack" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+          <div className="ab-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px" }}>
             <div style={{ backgroundColor: "#fff7ed", borderRadius: "16px", padding: "24px", border: "1px solid #fed7aa" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
                 <img src="https://cdn-icons-png.flaticon.com/512/2769/2769339.png" alt="standard" style={{ width: "32px" }} />
@@ -194,7 +204,13 @@ export default function HowItWorksPage() {
               <p style={{ fontSize: "14px", color: "#6b7280", lineHeight: "1.7", marginBottom: "12px" }}>{t.shipping_standard_desc}</p>
               <p style={{ fontSize: "13px", color: "#ea580c", fontWeight: "600", backgroundColor: "#fff", borderRadius: "8px", padding: "8px 12px" }}>{t.shipping_standard_time}</p>
             </div>
-            <div style={{ backgroundColor: "#eff6ff", borderRadius: "16px", padding: "24px", border: "1px solid #bfdbfe" }}>
+            <div style={{ backgroundColor: "#f0fdf4", borderRadius: "16px", padding: "24px", border: "1px solid #bbf7d0" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
+                <h3 style={{ fontSize: "16px", fontWeight: "700", color: "#111827" }}>{t.shipping_cargo_title}</h3>
+              </div>
+              <p style={{ fontSize: "14px", color: "#6b7280", lineHeight: "1.7", marginBottom: "12px" }}>{t.shipping_cargo_desc}</p>
+              <p style={{ fontSize: "13px", color: "#166534", fontWeight: "600", backgroundColor: "#fff", borderRadius: "8px", padding: "8px 12px" }}>{t.shipping_standard_time}</p>
+            </div>            <div style={{ backgroundColor: "#eff6ff", borderRadius: "16px", padding: "24px", border: "1px solid #bfdbfe" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
                 <img src="https://cdn-icons-png.flaticon.com/512/870/870175.png" alt="express" style={{ width: "32px" }} />
                 <h3 style={{ fontSize: "16px", fontWeight: "700", color: "#111827" }}>{t.shipping_express_title}</h3>
@@ -206,6 +222,15 @@ export default function HowItWorksPage() {
           <div style={{ backgroundColor: "#f3f4f6", borderRadius: "10px", padding: "14px 18px", marginTop: "16px" }}>
             <p style={{ fontSize: "13px", color: "#6b7280" }}>ℹ️ {t.shipping_note}</p>
           </div>
+          <div style={{ backgroundColor: "#f3f4f6", borderRadius: "10px", padding: "14px 18px", marginTop: "12px" }}>
+            <p style={{ fontSize: "13px", color: "#6b7280" }}>{t.customs_note}</p>
+          </div>
+        </div>
+
+        {/* SECTION - ASK US */}
+        <div style={{ marginBottom: "60px", backgroundColor: "#fff7ed", border: "1px solid #fed7aa", borderRadius: "16px", padding: "28px" }}>
+          <h2 style={{ fontSize: "24px", fontWeight: "800", color: "#111827", marginBottom: "12px" }}>{t.ask_title}</h2>
+          <p style={{ fontSize: "15px", color: "#374151", lineHeight: "1.7" }}>{t.ask_desc}</p>
         </div>
 
         {/* SECTION 3 - DELIVERY OPTIONS */}
