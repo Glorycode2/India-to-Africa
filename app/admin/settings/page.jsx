@@ -3,6 +3,7 @@ import { getSharedSb } from "../../lib/supabase";
 import { useState, useEffect } from "react";
 
 const ADMIN_EMAIL = "yayenasrine@gmail.com";
+const COUNTRIES = ["Niger", "Nigeria", "Ghana", "Senegal", "Mali", "Burkina Faso", "Ivory Coast", "Cameroon", "Other"];
 let client = null;
 async function getSb() {
   if (client) return client;
@@ -28,6 +29,7 @@ const TR = {
     rates_title: "Shipping rates by weight",
     rates_help: "One row per country, method and weight range. Fill in \u201cPer kg\u201d to charge by weight (cost per kg times the cart weight). The delivery days shown to customers come from the same row.",
     add_new: "Add a new rate", add_rate: "Add rate",
+    methods_title: "Shipping methods by country", methods_help: "Tick the methods customers can choose in each country. An unticked method is greyed out at checkout for that country.",
   },
   fr: {
     country: "Pays (m\u00eame orthographe que sur la page de paiement)", method: "M\u00e9thode", plane: "Avion", cargo: "Bateau cargo", courier: "Coursier priv\u00e9",
@@ -42,6 +44,7 @@ const TR = {
     rates_title: "Tarifs de livraison par poids",
     rates_help: "Une ligne par pays, par m\u00e9thode et par tranche de poids. Remplissez \u00ab Par kg \u00bb pour facturer au poids (prix par kg multipli\u00e9 par le poids du panier). Les jours de livraison affich\u00e9s aux clients viennent de la m\u00eame ligne.",
     add_new: "Ajouter un nouveau tarif", add_rate: "Ajouter le tarif",
+    methods_title: "M\u00e9thodes de livraison par pays", methods_help: "Cochez les m\u00e9thodes que les clients peuvent choisir dans chaque pays. Une m\u00e9thode d\u00e9coch\u00e9e est gris\u00e9e \u00e0 la page de paiement pour ce pays.",
   },
 };
 let LANG = "fr";
@@ -107,6 +110,7 @@ export default function SettingsPage() {
   const [cats, setCats] = useState([]);
   const [catList, setCatList] = useState([]);
   const [freshCat, setFreshCat] = useState({ category: "", service_percent: "" });
+  const [blocks, setBlocks] = useState([]);
   const [lang, setLang] = useState("fr");
   LANG = lang;
   useEffect(() => { try { const sl = localStorage.getItem("lang"); if (sl === "en" || sl === "fr") setLang(sl); } catch (e) {} }, []);
@@ -130,6 +134,8 @@ export default function SettingsPage() {
     setCats(cf || []);
     const { data: pc } = await sb.from("products").select("category");
     setCatList([...new Set((pc || []).map((p) => p.category).filter(Boolean))]);
+    const { data: mb } = await sb.from("method_blocks").select("*");
+    setBlocks(mb || []);
   }
 
   useEffect(() => {
@@ -216,6 +222,18 @@ export default function SettingsPage() {
     if (ok) setFreshCat({ category: "", service_percent: "" });
   }
 
+  async function toggleMethod(country, method, isBlocked) {
+    const sb = await getSb();
+    const q = isBlocked
+      ? sb.from("method_blocks").delete().eq("destination_country", country).eq("method", method)
+      : sb.from("method_blocks").insert([{ destination_country: country, method: method }]);
+    const { error } = await q;
+    if (error) { flash(tr("not_saved") + " " + error.message); return; }
+    const { data: mb } = await sb.from("method_blocks").select("*");
+    setBlocks(mb || []);
+    flash(tr("saved"));
+  }
+
   async function addNew() {
     const ok = await saveRow(fresh);
     if (ok) setFresh(EMPTY);
@@ -274,7 +292,24 @@ export default function SettingsPage() {
             </div>
             <button onClick={addCat} style={{ padding: "9px 18px", borderRadius: "8px", border: "none", backgroundColor: "#ea580c", color: "white", fontWeight: "700", fontSize: "13px", cursor: "pointer" }}>{tr("add")}</button>
           </div>
-        </div><h2 style={{ fontSize: "16px", fontWeight: "700", color: "#111827", marginBottom: "6px" }}>{tr("rates_title")}</h2>
+        </div><div style={{ backgroundColor: "white", border: "1px solid #e5e7eb", borderRadius: "12px", padding: "16px", marginBottom: "24px" }}>
+          <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#111827", marginBottom: "6px" }}>{tr("methods_title")}</h2>
+          <p style={{ fontSize: "13px", color: "#6b7280", marginBottom: "12px" }}>{tr("methods_help")}</p>
+          {COUNTRIES.map((country) => (
+            <div key={country} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px", padding: "10px 0", borderTop: "1px solid #f3f4f6" }}>
+              <div style={{ flex: "1 1 120px", fontSize: "14px", fontWeight: "600", color: "#111827" }}>{country}</div>
+              {["plane", "cargo", "courier"].map((m) => {
+                const blocked = blocks.some((b) => b.destination_country === country && b.method === m);
+                return (
+                  <label key={m} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: blocked ? "#9ca3af" : "#111827", cursor: "pointer" }}>
+                    <input type="checkbox" checked={!blocked} onChange={() => toggleMethod(country, m, blocked)} style={{ width: "18px", height: "18px", cursor: "pointer" }} />
+                    {tr(m)}
+                  </label>
+                );
+              })}
+            </div>
+          ))}
+        </div>        <h2 style={{ fontSize: "16px", fontWeight: "700", color: "#111827", marginBottom: "6px" }}>{tr("rates_title")}</h2>
         <p style={{ fontSize: "13px", color: "#6b7280", marginBottom: "14px" }}>{tr("rates_help")}</p>
 
         {rows.map((row) => (

@@ -103,6 +103,7 @@ export default function CheckoutPage() {
   const [bands, setBands] = useState([]);
   const [catFees, setCatFees] = useState([]);
   const [method, setMethod] = useState("plane");
+  const [blocked, setBlocked] = useState([]);
   useEffect(() => {
     (async () => {
       const sb = (await getSharedSb());
@@ -112,6 +113,8 @@ export default function CheckoutPage() {
       if (list) setBands(list);
       const { data: cfl } = await sb.from("category_fees").select("*");
       if (cfl) setCatFees(cfl);
+      const { data: mbl } = await sb.from("method_blocks").select("*");
+      if (mbl) setBlocked(mbl);
     })();
   }, []);
   const [errors, setErrors] = useState({});
@@ -152,7 +155,8 @@ export default function CheckoutPage() {
   const subtotal = cart.reduce((sum, item) => sum + item.price_usd * item.quantity, 0);
   const cartKg = cart.reduce((sum, item) => sum + (parseFloat(item.weight_kg) || 0.5) * item.quantity, 0);
   const availableMethods = ["plane", "cargo", "courier"].filter((m) => bands.some((b) => b.destination_country === form.country && (b.method || "plane") === m));
-  const activeMethod = method;
+  const methodOk = (m) => !blocked.some((b) => b.destination_country === form.country && b.method === m);
+  const activeMethod = methodOk(method) ? method : (["plane", "cargo", "courier"].find(methodOk) || method);
   const countryBands = bands.filter((b) => b.destination_country === form.country && (b.method || "plane") === activeMethod).sort((a, b) => parseFloat(a.weight_min_kg) - parseFloat(b.weight_min_kg));
   const band = countryBands.find((b) => cartKg >= parseFloat(b.weight_min_kg) && cartKg <= parseFloat(b.weight_max_kg)) || (countryBands.length ? (cartKg < parseFloat(countryBands[0].weight_min_kg) ? countryBands[0] : countryBands[countryBands.length - 1]) : null);
   const shipping = band ? (parseFloat(band.cost_per_kg) > 0 ? parseFloat((parseFloat(band.cost_per_kg) * cartKg).toFixed(2)) : parseFloat(band.cost_usd)) : (activeMethod !== "plane" ? 0 : (SHIPPING[form.country] || 30));
@@ -363,7 +367,7 @@ export default function CheckoutPage() {
                 {(
                 <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
                   {["plane", "cargo", "courier"].map((m) => (
-                    <button key={m} type="button" onClick={() => setMethod(m)} style={{ flex: 1, padding: "10px 6px", borderRadius: "8px", border: activeMethod === m ? "2px solid #ea580c" : "1px solid #d1d5db", backgroundColor: activeMethod === m ? "#fff7ed" : "white", color: activeMethod === m ? "#c2410c" : "#111827", fontWeight: "600", fontSize: "13px", cursor: "pointer" }}>
+                    <button key={m} type="button" disabled={!methodOk(m)} title={methodOk(m) ? "" : (lang === "fr" ? "Indisponible pour ce pays" : "Not available for this country")} onClick={() => setMethod(m)} style={{ opacity: methodOk(m) ? 1 : 0.4, flex: 1, padding: "10px 6px", borderRadius: "8px", border: activeMethod === m ? "2px solid #ea580c" : "1px solid #d1d5db", backgroundColor: activeMethod === m ? "#fff7ed" : "white", color: activeMethod === m ? "#c2410c" : "#111827", fontWeight: "600", fontSize: "13px", cursor: "pointer" }}>
                       {m === "plane" ? (lang === "fr" ? "Avion" : "Plane") : m === "cargo" ? (lang === "fr" ? "Bateau cargo" : "Cargo boat") : (lang === "fr" ? "Coursier privé" : "Private courier")}
                     </button>
                   ))}
