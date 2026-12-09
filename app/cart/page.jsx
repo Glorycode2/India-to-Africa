@@ -45,6 +45,7 @@ export default function CartPage() {
   }
 
   const total = cart.reduce((sum, item) => sum + item.price_usd * item.quantity, 0);
+  const cartKg = cart.reduce((sum, item) => sum + (parseFloat(item.weight_kg) || 0.5) * item.quantity, 0);
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#f9fafb", fontFamily: "sans-serif" }}>
@@ -89,6 +90,7 @@ export default function CartPage() {
                 <span>{t.products_total}</span>
                 <span style={{ color: "#111827", fontWeight: "600" }}>${total.toFixed(2)}</span>
               </div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", color: "#6b7280", marginBottom: "10px" }}><span>{lang === "fr" ? "Poids total" : "Total weight"}</span><span style={{ color: "#111827", fontWeight: "600" }}>{cartKg.toFixed(2)} kg</span></div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", color: "#6b7280", marginBottom: "16px" }}>
                 <span>{t.shipping}</span>
                 <span style={{ color: "#111827", fontWeight: "600" }}>{t.calculated_checkout}</span>
