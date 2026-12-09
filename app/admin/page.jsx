@@ -36,6 +36,7 @@ const TRANSLATIONS = {
     password_sub: "Enter your password to continue",
     password_placeholder: "Enter password",
     login_btn: "Login",
+    shipping_method: "Shipping",
   },
   fr: {
     site_name: "AfriBazaar",
@@ -69,6 +70,7 @@ const TRANSLATIONS = {
     password_sub: "Entrez votre mot de passe pour continuer",
     password_placeholder: "Mot de passe",
     login_btn: "Se connecter",
+    shipping_method: "Livraison",
   },
 };
 
@@ -249,7 +251,7 @@ export default function AdminPage() {
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ backgroundColor: "#f9fafb", borderBottom: "1px solid #e5e7eb" }}>
-                  {[t.order_id, t.customer, t.items, t.total, t.status, t.date, t.update_status].map(h => (
+                  {[t.order_id, t.customer, t.items, t.total, t.shipping_method, t.status, t.date, t.update_status].map(h => (
                     <th key={h} style={{ textAlign: "left", padding: "12px 16px", fontSize: "12px", fontWeight: "600", color: "#6b7280", textTransform: "uppercase" }}>{h}</th>
                   ))}
                 </tr>
@@ -265,6 +267,7 @@ export default function AdminPage() {
                     </td>
                     <td style={{ padding: "14px 16px", fontSize: "14px", color: "#374151" }}>{order.order_items?.length || 0}</td>
                     <td style={{ padding: "14px 16px", fontSize: "14px", fontWeight: "600", color: "#111827" }}>${order.total_charged_usd?.toFixed(2) || "0.00"}</td>
+                    <td style={{ padding: "14px 16px", fontSize: "13px", color: "#374151" }}>{order.shipping_method === "cargo" ? (lang === "fr" ? "Bateau cargo" : "Cargo boat") : order.shipping_method === "courier" ? (lang === "fr" ? "Coursier priv\u00e9" : "Private courier") : (lang === "fr" ? "Avion" : "Plane")}</td>
                     <td style={{ padding: "14px 16px" }}>
                       <span style={{ backgroundColor: STATUS_COLORS[order.status]?.bg || "#f3f4f6", color: STATUS_COLORS[order.status]?.color || "#374151", padding: "4px 12px", borderRadius: "50px", fontSize: "12px", fontWeight: "600" }}>
                         {t[order.status] || order.status}
